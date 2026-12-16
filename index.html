@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UI MATCH! ゲーム紹介</title>
+<meta name="description" content="プレイヤーの特性を診断して、一人ひとりに合わせてUIが変わるミニゲーム集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+<div class="wrap">
+  <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="ゲーム紹介の画像">
+    <div class="c-frame">
+      <div class="slides" id="slides"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="monitor" id="monitor"><img src="img/monitor.png" alt=""><button class="mon-play" id="monPlay" type="button" aria-label="紹介動画を再生（準備中）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg></button></div>
+  <button class="to-top" id="toTop" aria-label="ページの先頭へ"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7"/></svg>TOP</button>
+  <div class="gh">
+    <h1 id="hd"><span class="draw">そのUI、本当に使いやすい？</span></h1>
+    <p>私の卒業制作『UI MATCH!』は、プレイヤーの特性を診断し、一人ひとりのプレイヤーに合わせて変化するUIをミニゲームを通して体験するという診断型ミニゲーム集です。利き手、よく使用しているデバイス、色の見え方――。診断結果によって、同じゲームでも操作のしやすさが変化します。使いやすいUIと、使いにくいUI。実際に遊び比べることで、その違いを「知識」ではなく「体験」として感じてもらうことができます。</p>
+  </div>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow" style="justify-content:center"><i></i>あそびかた</div><div class="en grad">HOW TO PLAY</div></div>
+    <div class="steps">
+      <div class="step has-dev"><b>診断</b><span>次の3つの質問を通して診断します。</span>
+        <ul class="diag"><li>利き手</li><li>よく使用しているデバイス</li><li>色の見え方</li></ul>
+        <p class="diag-note">※色の見え方に関する質問は、医療上の診断や正確な検査結果を示すものではありません。</p>
+        <div class="devices" id="devs" aria-hidden="true">
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="31" rx="4"/><path d="M24 52h16M32 43v9"/><path class="a" d="M16 22h14M16 29h9"/></svg></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 20h24c8 0 12 6 14 16l1.5 9c.8 5-3 9-7.5 7-3-1.3-5-4-7-8H18.5c-2 4-4 6.700-7 8-4.500 2-8.300-2-7.500-7L6 36c2-10 6-16 14-16z"/><path class="a" d="M19 28v8M15 32h8"/><circle class="a" cx="42" cy="30" r="1.600"/><circle class="a" cx="47" cy="35" r="1.600"/></svg></div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="6" width="26" height="52" rx="5"/><path d="M28 12h8"/><path class="a" d="M26 24h12M26 31h12M26 38h7"/><circle cx="32" cy="51" r="1.600"/></svg></div>
+      </div>
+      </div>
+      <div class="step"><b>ミニゲーム</b><span>時間制限付きクイズゲーム、ご飯運びゲーム、広告の閉じるボタン探しゲームの3種類。診断結果によって最適化されたUIで遊びます。</span></div>
+      <div class="step has-navi"><b>結果</b><span><i class="navi-space" aria-hidden="true"></i>かかった時間やミスの数の違いなどを、<br>ナビが振り返ってくれます。</span>
+        <div class="res-navi" id="resNavi" aria-hidden="true"><img src="img/result_navi.png" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow" style="justify-content:center"><i></i>くらべる</div><div class="en grad">TWO UIs</div></div>
+    <div class="two">
+      <div class="card ok"><h3>最適化されたUI</h3><p>診断結果に合わせて、ボタンの位置や色の見え方が整えられます。</p></div>
+      <div class="card ng"><h3>あえて使いにくいUI</h3><p>誰にも合わせていないUI。違いを体験して比べます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <a class="linkcard" href="navi.html"><div class="card"><div><b>キャラクター紹介</b></div><span class="arr">→</span></div></a>
+    <a class="linkcard" href="research.html"><div class="card"><div><b>卒業研究まとめ</b></div><span class="arr">→</span></div></a>
+    <a class="linkcard" href="credits.html"><div class="card"><div><b>クレジット</b></div><span class="arr">→</span></div></a>
+  </section>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var X = window.SITE_EXTRA || {};
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  // ---- 切り替えスライド（星・スワイプ・自動送り）----
+  // 最後→最初、最初→最後も他と同じように流れるよう、両端に複製を1枚ずつ置く（[最後の複製] 1 2 … n [最初の複製]）。
+  // 複製まで流れ着いたら、見た目が同じ本物の位置へ一瞬で移る。
+  var list = [X.key].concat((X.shots && X.shots.length) ? X.shots : [1, 2, 3].map(function (n) { return { ph: "SCREENSHOT " + n }; }));
+  var n = list.length, loop = n > 1;
+  var slides = document.getElementById("slides"), dots = document.getElementById("dots");
+  function slideHtml(s, lazy, clone) {
+    return '<div class="slide"' + (clone ? ' aria-hidden="true"' : "") + ">" + (s.src ? '<img src="' + esc(s.src) + '" alt="' + (clone ? "" : esc(s.alt || "")) + '"' + (lazy ? ' loading="lazy"' : "") + ">" : esc(s.ph)) + "</div>";
+  }
+  slides.innerHTML = (loop ? slideHtml(list[n - 1], true, true) : "") + list.map(function (s, k) { return slideHtml(s, k > 0, false); }).join("") + (loop ? slideHtml(list[0], true, true) : "");
+  dots.innerHTML = list.map(function (s, k) { return '<button aria-label="' + (k + 1) + '枚目"></button>'; }).join("");
+  var off = loop ? 1 : 0;           // 本物の1枚目の並び位置
+  var db = dots.children, cur = 0, timer = null, autoAt = 0, settle = null;
+  function W() { return slides.clientWidth; }
+  function jump(p) { slides.scrollTo({ left: W() * p, behavior: "auto" }); }
+  function go(k) { autoAt = Date.now(); cur = (k + n) % n; slides.scrollTo({ left: W() * (k + off), behavior: "smooth" }); }
+  function fixEdge() {               // 複製の上で止まったら本物へ移る
+    if (!loop || slides.classList.contains("dragging")) return;
+    var p = Math.round(slides.scrollLeft / W());
+    if (p === 0) jump(n); else if (p === n + 1) jump(1);
+  }
+  function mark() {
+    var k = ((Math.round(slides.scrollLeft / W()) - off) % n + n) % n;
+    if (k !== cur && Date.now() - autoAt > 900) { cur = k; restart(); }
+    cur = k;
+    for (var q = 0; q < db.length; q++) db[q].classList.toggle("on", q === k);
+    clearTimeout(settle); settle = setTimeout(fixEdge, 140);
+  }
+  slides.addEventListener("scroll", mark, { passive: true });
+  if ("onscrollend" in window) slides.addEventListener("scrollend", function () { clearTimeout(settle); fixEdge(); });
+  slides.addEventListener("touchstart", function () { restart(); }, { passive: true });
+  // PCのマウスでもドラッグで動かせる（mouseDragSlides は menu.js。menu.js はこの後に読まれるので、読み込みが終わってから付ける）
+  addEventListener("DOMContentLoaded", function () { if (loop && window.mouseDragSlides) mouseDragSlides(slides, restart); });
+  Array.prototype.forEach.call(db, function (b, k) { b.addEventListener("click", function () { go(k); restart(); }); });
+  var auto = loop && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function restart() { clearTimeout(timer); if (auto) timer = setTimeout(function () { go(cur + 1); restart(); }, 5000); }
+  jump(off);
+  addEventListener("resize", function () { jump(cur + off); });
+  var devs = document.getElementById("devs");
+  // ---- ①のシルエット → ③のナビの順に出す（③が先に見えても、①が出終わるまで待つ） ----
+  var rn = document.getElementById("resNavi"), devsAt = 0, rnWait = false;
+  function showDevs() { if (devsAt) return; devs.classList.add("in"); devsAt = Date.now(); if (rnWait) setTimeout(function () { rn.classList.add("in"); }, 850); }
+  function showRn() { if (!devsAt && devs.parentNode.getBoundingClientRect().top < innerHeight * 0.38) showDevs(); if (!devsAt) { rnWait = true; return; } setTimeout(function () { rn.classList.add("in"); }, Math.max(0, devsAt + 850 - Date.now())); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en, ob) { en.forEach(function (x) { if (x.isIntersecting) { showDevs(); ob.disconnect(); } }); }, { threshold: 0, rootMargin: "0px 0px -62% 0px" }).observe(devs.parentNode);
+    new IntersectionObserver(function (en, ob) { en.forEach(function (x) { if (x.isIntersecting) { showRn(); ob.disconnect(); } }); }, { threshold: 0, rootMargin: "0px 0px -25% 0px" }).observe(rn.parentNode);
+  } else { showDevs(); showRn(); }
+  var hd = document.getElementById("hd");
+  // ---- モニター：最初は画像の右下に重ねて表示、少しでも下にスクロールしたら右へ退場 ----
+  var mon = document.getElementById("monitor"), frame = document.querySelector(".c-frame");
+  function placeMon() { var r = frame.getBoundingClientRect(), y = r.bottom + scrollY - mon.offsetHeight * 0.62; mon.style.top = Math.max(80, y) + "px"; }
+  var tt = document.getElementById("toTop");
+  if (X.totop) { tt.innerHTML = '<img src="' + esc(X.totop) + '" alt="">'; tt.classList.add("has-img"); }
+  tt.addEventListener("click", function () { scrollTo({ top: 0, behavior: "smooth" }); });
+  function hideMon() { var g = scrollY > 8; mon.classList.toggle("gone", g); tt.classList.toggle("on", g); }
+  // 登場アニメが終わったら、位置をアニメから通常のスタイルに移す（これがないと退場がスライドせず一瞬で消える）
+  mon.addEventListener("animationend", function () { mon.classList.add("shown"); });
+  placeMon(); hideMon();
+  addEventListener("load", placeMon); addEventListener("resize", function () { if (scrollY < 10) placeMon(); hideMon(); });
+  addEventListener("scroll", hideMon, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en.forEach(function (x) { hd.classList.toggle("in", x.isIntersecting); }); }, { threshold: 1 }).observe(hd); else hd.classList.add("in");
+  if (list.length < 2) document.getElementById("carousel").classList.add("single");
+  mark(); restart();
+  // ---- リンクカード：塗り終わってから移動 ----
+  Array.prototype.forEach.call(document.querySelectorAll(".linkcard"), function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); a.classList.add("fill");
+      setTimeout(function () { location.href = a.href; }, 330);
+    });
+  });
+  window.addEventListener("pageshow", function () { Array.prototype.forEach.call(document.querySelectorAll(".linkcard.fill"), function (a) { a.classList.remove("fill"); }); });
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

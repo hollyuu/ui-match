@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業研究まとめ | UI MATCH!</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ゲームUIデザインからみるアクセシビリティ。没入と配慮は両立できるか。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="research">
+<div class="wrap">
+  <div class="hero">
+    <img class="peek" src="img/navi.png" alt="">
+    <div class="eyebrow"><i></i><span id="sub"></span></div>
+    <h1><span id="title"></span><br><span class="grad" id="titleAccent"></span></h1>
+    <div class="sub" id="titleSub"></div>
+    <div class="catch" id="catch"></div>
+  </div>
+  <div id="sections"></div>
+</div>
+<button class="to-top" id="toTop" aria-label="ページの先頭へ"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7"/></svg>TOP</button>
+<script src="content.js"></script>
+<script src="site.js"></script>
+<script src="menu.js"></script>
+<script>
+(function () {
+  var S = window.SITE || {};
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function T(s){return esc(s).replace(/\n/g,"<br>");}
+  function TABLE(rows, cls){
+    if(!rows||!rows.length) return "";
+    var h='<div class="tbl-wrap"><table class="'+(cls||"")+'"><thead><tr>';
+    rows[0].forEach(function(c){h+="<th>"+T(c)+"</th>";});
+    h+="</tr></thead><tbody>";
+    rows.slice(1).forEach(function(r){
+      h+="<tr>";
+      r.forEach(function(c,i){h+=(i===0?"<th>":"<td>")+T(c)+(i===0?"</th>":"</td>");});
+      h+="</tr>";
+    });
+    return h+"</tbody></table></div>";
+  }
+  var COLORS=["#37a2ff","#ff5ab2","#8ac2f8","#37a2ff"];
+  // ラベルごとに決まった色（ここに書いたものは並び順に関係なくこの色）
+  var LABEL_COLORS={"カスタム性":"#a06cf0"};
+  // 丸いラベルを出さない章（英語の見出しで指定）。content.js は sync.bat で上書きされるので、ここで消す
+  var HIDE_POINTS={"EXAMPLE":true};
+  // 章ごとの図（章の番号で指定）。本文と表のあいだに入る
+  var FIGS={"04":{src:"image_color.webp",labels:["C型（一般色覚）","P型（1型色覚）","D型（2型色覚）"],
+    alt:"同じ色覚検査ふうの図を3つ並べたもの。左の一般色覚では赤い数字の8が見えるが、P型・D型のシミュレーションでは全体が黄土色になり数字が見えにくい",
+    cap:S.figure1Caption||"図1 色覚シミュレーションの見え方（著者作成）",
+    note:"※シミュレーションは見え方の一例です。\n※実際の見え方には個人差があります。"}};
+  function POINTS(pts){
+    if(!pts||!pts.length) return "";
+    return '<div class="pts">'+pts.map(function(p,k){
+      var c=LABEL_COLORS[p[0]]||COLORS[k%4];
+      return '<div class="pt'+(p[1]?"":" solo")+'"><b style="background:'+c+'">'+T(p[0])+"</b>"+(p[1]?T(p[1]):"")+"</div>";
+    }).join("")+"</div>";
+  }
+  ["sub","title","titleAccent","titleSub","catch"].forEach(function(k){
+    var el=document.getElementById(k); if(el) el.innerHTML=T(S[k]);
+  });
+  var list=S.longSections||S.sections||[];
+  document.getElementById("sections").innerHTML=list.map(function(s,i){
+    if(i===list.length-1)
+      return '<div class="last"><div class="eyebrow"><i></i>'+T(s.no+" "+s.label)+'</div><div class="en" style="font-size:22px">'+T(s.en)+'</div><div class="lead">'+T(s.body)+"</div></div>";
+    var f=FIGS[s.no];
+    var fig=f?'<div class="fig in-card"><img src="img/'+esc(f.src)+'" alt="'+esc(f.alt)+'" loading="lazy"><div class="fig-labels">'+f.labels.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+'</div><div>'+T(f.cap)+"</div>"+(f.note?'<div class="fig-note">'+T(f.note)+"</div>":"")+"</div>":"";
+    return '<section id="sec-'+esc(s.no)+'"><div class="eyebrow"><i></i>'+T(s.no+" "+s.label)+'</div><div class="en">'+T(s.en)+'</div><div class="card">'+
+      (s.table?TABLE(s.table,"res"):"")+'<div class="lead">'+T(s.body)+"</div>"+(HIDE_POINTS[s.en]?"":POINTS(s.points))+fig+(s.optTable?TABLE(s.optTable,"opt"):"")+"</div></section>";
+  }).join("");
+})();
+
+// ページトップボタン（ホームと同じ見た目。少しスクロールしたら右下にすっと出る）
+(function(){
+  var X=window.SITE_EXTRA||{}, b=document.getElementById("toTop");
+  if(X.totop){ b.innerHTML='<img src="'+String(X.totop).replace(/"/g,"&quot;")+'" alt="">'; b.classList.add("has-img"); }
+  function f(){ b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>300); }
+  window.addEventListener("scroll",f,{passive:true}); f();
+  b.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+})();
+</script>
+</body>
+</html>

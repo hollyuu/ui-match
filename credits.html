@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>クレジット | UI MATCH!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="credits">
+<div class="wrap">
+  <div class="pagehead">
+    <div class="eyebrow"><i></i>クレジット</div>
+    <h1 class="grad">CREDITS</h1>
+  </div>
+  <section class="credits">
+    <div id="creditBody"></div>
+  </section>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  var X = window.SITE_EXTRA || {};
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  // クレジット：site.js の credits から作る
+  document.getElementById("creditBody").innerHTML = (X.credits || []).map(function (c) {
+    return "<h3>" + esc(c.head) + "</h3>" + c.lines.map(function (l) { return "<p><b>" + esc(l[0]) + "</b>" + (l[1] ? "<span>" + esc(l[1]) + "</span>" : "") + "</p>"; }).join("");
+  }).join("");
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ナビの紹介 | UI MATCH!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="navi">
+<div class="wrap">
+  <div class="chara">
+    <div class="c-art">
+      <div class="c-slides" id="cSlides"></div>
+    </div>
+    <div class="dots c-dots" id="cDots"></div>
+
+    <div class="c-text">
+      <div class="eyebrow"><i></i>CHARACTER</div>
+      <h1 class="c-name">ナビ</h1>
+      <div class="c-sub">NAVI ／ Irodori-TTS</div>
+
+      <!-- 丸いアイコンで上の絵を切り替える。増やすときは button を足す。
+           data-srcs＝大きい絵（| で区切って複数並べると、ホームと同じく5秒ごと・スワイプで切り替わり、星のページ表示が出る）
+           data-alts＝それぞれの説明、data-pos＝絵の縦位置（省略時は下ぞろえ）、data-pixel＝ドット絵、中の img＝アイコン -->
+      <div class="c-switch" id="cSwitch">
+        <button type="button" class="on" data-srcs="img/navi_rough.webp" data-alts="ナビの立ち絵（ラフ）" aria-pressed="true"><span class="th th-stand"><img src="img/navi_rough.webp" alt=""></span><small>デフォルト</small></button>
+        <button type="button" data-srcs="img/navi_1.png" data-alts="ミニゲーム①のナビ（ドット絵）" data-pixel="1" aria-pressed="false"><span class="th th-pixel"><img src="img/navi_1.png" alt=""></span><small>ミニゲーム①</small></button>
+        <button type="button" data-srcs="img/navi.png|img/navi_2_success.png|img/navi_2_failure.png" data-alts="ミニゲーム②のナビ|ミニゲーム②のナビ（成功）|ミニゲーム②のナビ（失敗）" data-pos="50% 55%" aria-pressed="false"><span class="th th-chibi"><img src="img/navi.png" alt=""></span><small>ミニゲーム②</small></button>
+      </div>
+
+      <div class="c-block">
+        <p class="c-intro">「UI MATCH!」のナビゲートをするアンドロイド。UI/UXを研究する施設で育ち、ヒトが大好き。<br>好奇心旺盛な性格でドジな一面も……。</p>
+      </div>
+
+      <div class="c-block">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10"/></svg>VOICE</h2>
+        <button class="c-voice" type="button" data-voice="voice/navi_voice01.wav" aria-pressed="false"><span class="pl" aria-hidden="true"></span>VOICE 01</button>
+        <button class="c-voice" type="button" data-voice="voice/navi_voice02.wav" aria-pressed="false"><span class="pl" aria-hidden="true"></span>VOICE 02</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="note">※立ち絵はラフです。</div>
+</div>
+<script src="site.js"></script>
+<script>
+(function () {
+  // ---- 上の大きな絵：丸いアイコンで切り替え。絵が複数あるときはホームと同じスライド（5秒ごと・スワイプ・星のページ表示） ----
+  var box = document.getElementById("cSlides"), dots = document.getElementById("cDots");
+  var btns = document.querySelectorAll("#cSwitch button");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var n = 0, loop = false, off = 0, cur = 0, timer = null, autoAt = 0, settle = null;
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function W() { return box.clientWidth; }
+  function jump(p) { box.scrollTo({ left: W() * p, behavior: "auto" }); }
+  function go(k) { autoAt = Date.now(); cur = (k + n) % n; box.scrollTo({ left: W() * (k + off), behavior: "smooth" }); }
+  // 両端に複製を1枚ずつ置いてあるので、複製の上で止まったら本物へ移る（最後→最初も同じ向きに流れる）
+  function fixEdge() { if (!loop || box.classList.contains("dragging")) return; var p = Math.round(box.scrollLeft / W()); if (p === 0) jump(n); else if (p === n + 1) jump(1); }
+  function mark() {
+    if (!n) return;
+    var k = ((Math.round(box.scrollLeft / W()) - off) % n + n) % n;
+    if (k !== cur && Date.now() - autoAt > 900) { cur = k; restart(); }
+    cur = k;
+    for (var q = 0; q < dots.children.length; q++) dots.children[q].classList.toggle("on", q === k);
+    clearTimeout(settle); settle = setTimeout(fixEdge, 140);
+  }
+  function restart() { clearTimeout(timer); if (loop && !reduce) timer = setTimeout(function () { go(cur + 1); restart(); }, 5000); }
+  function build(b) {
+    var srcs = b.getAttribute("data-srcs").split("|"), alts = (b.getAttribute("data-alts") || "").split("|");
+    n = srcs.length; loop = n > 1; off = loop ? 1 : 0; cur = 0;
+    function slide(k, clone) { return '<div class="c-slide"' + (clone ? ' aria-hidden="true"' : "") + '><img src="' + esc(srcs[k]) + '" alt="' + (clone ? "" : esc(alts[k] || "")) + '"></div>'; }
+    box.innerHTML = (loop ? slide(n - 1, true) : "") + srcs.map(function (s, k) { return slide(k, false); }).join("") + (loop ? slide(0, true) : "");
+    box.classList.toggle("pixel", b.hasAttribute("data-pixel"));
+    box.style.setProperty("--pos", b.getAttribute("data-pos") || "50% 100%");
+    dots.innerHTML = loop ? srcs.map(function (s, k) { return '<button type="button" aria-label="' + (k + 1) + '枚目"></button>'; }).join("") : "";
+    dots.classList.toggle("hide", !loop);
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.addEventListener("click", function () { go(k); restart(); }); });
+    jump(off); mark(); restart();
+  }
+  box.addEventListener("scroll", mark, { passive: true });
+  if ("onscrollend" in window) box.addEventListener("scrollend", function () { clearTimeout(settle); fixEdge(); });
+  box.addEventListener("touchstart", function () { restart(); }, { passive: true });
+  // PCのマウスでもドラッグで動かせる（絵が1枚のときは動かさない。mouseDragSlides は menu.js）
+  addEventListener("DOMContentLoaded", function () { if (window.mouseDragSlides) mouseDragSlides(box, function () { if (loop) restart(); }); });
+  addEventListener("resize", function () { jump(cur + off); });
+  Array.prototype.forEach.call(btns, function (b) {
+    b.getAttribute("data-srcs").split("|").forEach(function (u) { var pre = new Image(); pre.src = u; });   // 先に読み込んでおく
+    b.addEventListener("click", function () {
+      if (b.classList.contains("on")) return;
+      Array.prototype.forEach.call(btns, function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      clearTimeout(timer); box.classList.add("swap");
+      setTimeout(function () { build(b); box.classList.remove("swap"); }, 180);
+    });
+  });
+  build(document.querySelector("#cSwitch button.on") || btns[0]);
+
+  // ---- ボイス：data-voice のあるボタンを押すと再生、再生中にもう一度押すと止める ----
+  var playing = null, au = null;
+  function stopVoice() { if (au) { au.pause(); au.currentTime = 0; } if (playing) { playing.classList.remove("playing"); playing.setAttribute("aria-pressed", "false"); } playing = null; }
+  Array.prototype.forEach.call(document.querySelectorAll(".c-voice[data-voice]"), function (v) {
+    v.addEventListener("click", function () {
+      var again = playing === v; stopVoice(); if (again) return;
+      au = new Audio(v.getAttribute("data-voice"));
+      au.addEventListener("ended", stopVoice);
+      au.play().then(function () { playing = v; v.classList.add("playing"); v.setAttribute("aria-pressed", "true"); }).catch(function () {});
+    });
+  });
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
